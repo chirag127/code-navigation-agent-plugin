@@ -1,0 +1,8 @@
+[
+  {
+    "name": "ai-comments",
+    "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/ai-comment-watch.ts\"",
+    "description": "New AI! (task) and AI? (question) comments in files changed in this folder",
+    "when": "always"
+  }
+]

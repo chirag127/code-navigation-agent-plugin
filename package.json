@@ -1,0 +1,22 @@
+{
+  "name": "code-navigation-agent-plugin",
+  "version": "0.2.0",
+  "description": "ak-code-navigation: code navigation for Claude Code with syntax search, dependency map and symbol navigation skills, LSP servers for TypeScript, Python, Go and Rust, on-demand mcp-debugger (DAP), and an AI! / AI? comment watcher.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check scripts tests .claude-plugin monitors .lsp.json .mcp.json package.json tsconfig.json biome.json",
+    "test": "node --test --test-timeout=60000 tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}

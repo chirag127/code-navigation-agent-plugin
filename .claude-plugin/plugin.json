@@ -1,0 +1,20 @@
+{
+  "name": "ak-code-navigation",
+  "version": "0.2.0",
+  "description": "Code navigation for Claude Code: syntax search, dependency maps and symbol navigation skills, LSP servers for TypeScript, Python, Go and Rust, an on-demand step debugger and an AI! / AI? comment watcher.",
+  "author": { "name": "chirag127", "url": "https://github.com/chirag127" },
+  "homepage": "https://github.com/chirag127/code-navigation-agent-plugin",
+  "repository": "https://github.com/chirag127/code-navigation-agent-plugin",
+  "license": "MIT",
+  "icon": "./assets/icon.png",
+  "keywords": ["code-navigation", "ast-grep", "codegraph", "serena", "lsp", "debugger", "dap", "monitor"],
+  "engines": { "claude-code": ">=2.1.331" },
+  "userConfig": {
+    "debugger_cli": {
+      "type": "string",
+      "title": "mcp-debugger CLI path",
+      "description": "Optional path to mcp-debugger's dist/cli.mjs (or its executable). Empty finds it in the global npm folder or on PATH.",
+      "default": ""
+    }
+  }
+}

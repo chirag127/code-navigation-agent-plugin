@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mcp-debugger": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/mcp-debugger-launch.ts"],
+      "env": {
+        "AK_MCP_DEBUGGER_CLI": "${user_config.debugger_cli}"
+      }
+    }
+  }
+}
