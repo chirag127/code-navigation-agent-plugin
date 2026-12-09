@@ -3,6 +3,13 @@
 All notable changes to `code-navigation-agent-plugin` (`ak-code-navigation`)
 are recorded in this file.
 
+## 0.2.1 - 2026-12-09
+
+- Removed `.lsp.json`. The official `typescript-lsp`, `pyright-lsp`,
+  `gopls-lsp` and `rust-analyzer-lsp` plugins already provide those servers.
+- README now says to install the official LSP plugins, not disable them.
+- Dropped `.lsp.json` from the lint scope, tests, AGENTS.md and okf notes.
+
 ## 0.2.0 - 2026-12-09
 
 - Renamed from `ak-code-intel` (repo `code-intel-agent-plugin`) to

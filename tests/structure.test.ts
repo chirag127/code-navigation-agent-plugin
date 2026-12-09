@@ -1,4 +1,4 @@
-// Structure tests: manifest, skills, agents, hooks, monitors, LSP and MCP configs.
+// Structure tests: manifest, skills, agents, hooks, monitors and MCP config.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,7 +32,7 @@ const listDirs = (rel: string): string[] => {
 test('plugin.json has the required metadata', () => {
   const m = readJson('.claude-plugin/plugin.json') as Record<string, unknown>;
   assert.equal(m.name, 'ak-code-navigation');
-  assert.equal(m.version, '0.2.0');
+  assert.equal(m.version, '0.2.1');
   assert.equal(m.license, 'MIT');
   assert.equal(m.repository, 'https://github.com/chirag127/code-navigation-agent-plugin');
   assert.equal((m.author as { name: string }).name, 'chirag127');
@@ -58,11 +58,12 @@ test('plugin icon is a square PNG of 512 to 2048 px referenced from plugin.json'
   assert.ok(png.length < 2 * 1024 * 1024, 'under 2 MB');
 });
 
-test('README names the official LSP plugins to disable, not their server names', () => {
+test('README points at the official LSP plugins to install', () => {
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
   for (const p of ['typescript-lsp', 'pyright-lsp', 'gopls-lsp', 'rust-analyzer-lsp']) {
-    assert.ok(readme.includes(`/plugin disable ${p}@claude-plugins-official`), `README disables ${p}`);
+    assert.ok(readme.includes(`/plugin install ${p}@claude-plugins-official`), `README installs ${p}`);
   }
+  assert.ok(!readme.includes('/plugin disable'), 'README does not ask to disable the official LSP plugins');
 });
 
 test('skill bodies hold no escaped table pipes that Claude could copy into a shell', () => {
@@ -135,33 +136,10 @@ test('monitors.json uses only documented fields and no user_config', () => {
   }
 });
 
-test('.lsp.json declares the four servers with documented fields only', () => {
-  const lsp = readJson('.lsp.json') as Record<string, Record<string, unknown>>;
-  assert.deepEqual(Object.keys(lsp).sort(), ['gopls', 'pyright', 'rust-analyzer', 'typescript']);
-  const allowed = new Set([
-    'command',
-    'extensionToLanguage',
-    'args',
-    'transport',
-    'env',
-    'initializationOptions',
-    'settings',
-    'workspaceFolder',
-    'startupTimeout',
-    'shutdownTimeout',
-    'requestTimeout',
-    'restartOnCrash',
-    'maxRestarts',
-    'diagnostics',
-  ]);
-  for (const [name, cfg] of Object.entries(lsp)) {
-    for (const k of Object.keys(cfg)) assert.ok(allowed.has(k), `${name}: unknown key ${k}`);
-    assert.equal(typeof cfg.command, 'string');
-    assert.ok(!(cfg.command as string).includes(' '), `${name}: command has no spaces`);
-    const map = cfg.extensionToLanguage as Record<string, string>;
-    assert.ok(Object.keys(map).length > 0);
-    for (const ext of Object.keys(map)) assert.ok(ext.startsWith('.'), `${name}: ${ext}`);
-  }
+test('plugin ships no .lsp.json: the official LSP plugins provide the servers', () => {
+  assert.equal(fs.existsSync(path.join(root, '.lsp.json')), false, 'no .lsp.json');
+  const m = readJson('.claude-plugin/plugin.json') as Record<string, unknown>;
+  assert.equal('lspServers' in m, false, 'no lspServers in plugin.json');
 });
 
 test('.mcp.json declares mcp-debugger without alwaysLoad and its launcher exists', () => {

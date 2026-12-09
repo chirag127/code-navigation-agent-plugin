@@ -2,8 +2,9 @@
 
 Public MIT Claude Code plugin. It provides three skills:
 `search-code-by-syntax`, `map-code-dependencies` and `navigate-code-symbols`.
-It also ships `.lsp.json` for TypeScript, Python, Go and Rust, the
-`mcp-debugger` server (`.mcp.json`) and the `ai-comments` monitor.
+It also ships the `mcp-debugger` server (`.mcp.json`) and the `ai-comments`
+monitor. It ships no `.lsp.json`. The official LSP plugins provide the
+language servers.
 
 ## Rules
 
@@ -43,8 +44,8 @@ Example healthy output:
 
 ```text
 > tsc --noEmit
-> biome check scripts tests .claude-plugin monitors .lsp.json .mcp.json package.json tsconfig.json biome.json
-Checked 12 files in 19ms. No fixes applied.
+> biome check scripts tests .claude-plugin monitors .mcp.json package.json tsconfig.json biome.json
+Checked 11 files in 19ms. No fixes applied.
 > node --test --test-timeout=60000 tests/*.test.ts
 ℹ tests 34
 ℹ pass 34
@@ -56,7 +57,6 @@ Checked 12 files in 19ms. No fixes applied.
 
 - `.claude-plugin/plugin.json`: plugin manifest and `debugger_cli` option.
 - `assets/icon.png`: 512 px square plugin icon, set as `icon` in plugin.json.
-- `.lsp.json`: language servers for TS/JS, Python, Go and Rust.
 - `.mcp.json`: `mcp-debugger` stdio launcher, no `alwaysLoad`.
 - `.env.example`: optional environment variables for local development and tests.
 - `monitors/monitors.json`: `AI!` / `AI?` comment monitor.

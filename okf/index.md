@@ -3,7 +3,7 @@ okf_version: "0.3"
 type: Reference
 title: ak-code-navigation knowledge index
 description: Architecture, constraints and component map for the ak-code-navigation Claude Code plugin.
-tags: [plugin, code-navigation, lsp, mcp, ast-grep, codegraph, serena, monitor]
+tags: [plugin, code-navigation, mcp, ast-grep, codegraph, serena, monitor]
 license: MIT
 ---
 
@@ -16,9 +16,9 @@ not rebuild their engines.
   - `search-code-by-syntax` wraps `ast-grep`.
   - `map-code-dependencies` wraps `codegraph`.
   - `navigate-code-symbols` wraps Serena.
-- **Language servers (`.lsp.json`)**: `typescript-language-server`,
-  `pyright-langserver`, `gopls` and `rust-analyzer`. Users install the
-  binaries on `PATH`. The plugin only declares the wiring.
+- **Language servers**: none. The official `typescript-lsp`, `pyright-lsp`,
+  `gopls-lsp` and `rust-analyzer-lsp` plugins provide them. The plugin
+  dropped its own `.lsp.json` in 0.2.1 to avoid duplicate servers.
 - **Step debugger (`.mcp.json`)**: `@debugmcp/mcp-debugger`, launched by
   `scripts/mcp-debugger-launch.ts`. It sets no `alwaysLoad`, so its tools load
   as names only until needed.
@@ -30,8 +30,6 @@ not rebuild their engines.
 
 - Monitor commands cannot reference `${user_config.*}`. They do not run in
   `-p` headless mode. They run at user scope.
-- Plugin `.lsp.json` entries are strict objects. Unknown keys make Claude Code
-  skip the file.
 - Node 23.6+ runs `.ts` scripts directly. This avoids a build step and Windows
   `.cmd` shim quoting issues.
 - Multi-agent outputs under `dist/` (`opencode`, `agy`, `codex`, `kilo`,

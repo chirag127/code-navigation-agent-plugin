@@ -16,11 +16,11 @@ trees in large repositories where reading whole files wastes context.
 
 | Task | Best tool |
 | --- | --- |
-| Quick definition/reference/hover lookup in TS, Python, Go or Rust | Built-in `LSP` tool (backed by this plugin's `.lsp.json`) |
+| Quick definition/reference/hover lookup in TS, Python, Go or Rust | Built-in `LSP` tool (backed by the official LSP plugins) |
 | Cross-file syntax pattern rewrite | `search-code-by-syntax` skill |
 | Multi-hop call graph, impact or affected tests | `map-code-dependencies` skill |
 | Replace or rename a symbol across a large repo with LSP safety | Serena MCP tools (`replace_symbol_body`, `rename_symbol`) |
-| Languages not covered by `.lsp.json` (Java, C#, C++, Ruby, PHP, etc.) | Serena MCP tools |
+| Languages with no installed LSP plugin (Java, C#, C++, Ruby, PHP, etc.) | Serena MCP tools |
 
 ## Standard Serena workflow
 

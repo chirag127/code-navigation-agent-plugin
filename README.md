@@ -2,9 +2,9 @@
 
 Code navigation plugin for Claude Code and other coding agents.
 
-It bundles three skills, four language server configs (TypeScript, Python,
-Go, Rust), an on-demand step debugger (`mcp-debugger`) and a background
-`AI!` / `AI?` comment monitor.
+It bundles three skills, an on-demand step debugger (`mcp-debugger`) and a
+background `AI!` / `AI?` comment monitor. It ships no language servers. Use
+the official LSP plugins for those (see Prerequisites).
 
 ## Install (Claude Code)
 
@@ -20,14 +20,13 @@ Go, Rust), an on-demand step debugger (`mcp-debugger`) and a background
 | Skill | `search-code-by-syntax` | Structural search, outline and safe AST rewrites with `ast-grep` (`sg`). |
 | Skill | `map-code-dependencies` | Symbol index, callers, impact, affected tests and import cycles with `codegraph`. |
 | Skill | `navigate-code-symbols` | Semantic symbol navigation and body-level edits with Serena's LSP MCP server. |
-| LSP | `.lsp.json` | `typescript-language-server`, `pyright-langserver`, `gopls`, `rust-analyzer`. |
 | MCP | `mcp-debugger` | Step-through debugger via `@debugmcp/mcp-debugger`. No `alwaysLoad`, so its tools load as names only. |
 | Monitor | `ai-comments` | Watches changed files for new `AI!` (task) and `AI?` (question) comments. |
 
 ## Prerequisites
 
-Claude Code does not install LSP binaries or external CLIs. Install only the
-tools you use and keep them on `PATH`:
+Claude Code does not install external CLIs. Install only the tools you use
+and keep them on `PATH`:
 
 | Tool | Install command |
 | --- | --- |
@@ -36,24 +35,16 @@ tools you use and keep them on `PATH`:
 | `codegraph` | `npm install -g @colbymchenry/codegraph` |
 | `serena` (optional) | `uv tool install -p 3.13 serena-agent` |
 | `mcp-debugger` | `npm install -g @debugmcp/mcp-debugger` |
-| TypeScript LSP | `npm install -g typescript-language-server typescript` |
-| Python LSP | `npm install -g pyright` |
-| Go LSP | `go install golang.org/x/tools/gopls@latest` |
-| Rust LSP | `rustup component add rust-analyzer` (or the standalone release binary) |
 
-These four LSP servers replace the official LSP plugins. Disable the official
-`typescript-lsp`, `pyright-lsp`, `gopls-lsp` and `rust-analyzer-lsp` plugins
-if you have them:
+For the built-in `LSP` tool, install the official LSP plugins for the
+languages you use. Each one needs its language server binary on `PATH`:
 
 ```text
-/plugin disable typescript-lsp@claude-plugins-official
-/plugin disable pyright-lsp@claude-plugins-official
-/plugin disable gopls-lsp@claude-plugins-official
-/plugin disable rust-analyzer-lsp@claude-plugins-official
+/plugin install typescript-lsp@claude-plugins-official
+/plugin install pyright-lsp@claude-plugins-official
+/plugin install gopls-lsp@claude-plugins-official
+/plugin install rust-analyzer-lsp@claude-plugins-official
 ```
-
-Otherwise both claim the same file extensions. The first server registered
-wins, and the `/plugin` Errors tab shows a conflict.
 
 ## Configuration
 
@@ -125,7 +116,7 @@ Multi-agent outputs under `dist/` (`opencode`, `agy`, `codex`, `kilo`,
   [CodeGraph](https://github.com/colbymchenry/codegraph),
   [Serena](https://github.com/oraios/serena) and
   [mcp-debugger](https://github.com/debugmcp/mcp-debugger).
-- LSP server configs follow Anthropic's official LSP plugins in
+- Language servers come from Anthropic's official LSP plugins in
   [claude-plugins-official](https://github.com/anthropics/claude-plugins-official).
 
 ## License
