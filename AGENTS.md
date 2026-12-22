@@ -6,6 +6,9 @@ It also ships the `mcp-debugger` server (`.mcp.json`) and the `ai-comments`
 monitor. It ships no `.lsp.json`. The official LSP plugins provide the
 language servers.
 
+Read [repository knowledge](./okf/index.md), [marketplace rules](../../AGENTS.md),
+and [workspace rules](C:/ws/AGENTS.md).
+
 ## Rules
 
 - Keep this repository free of private paths, hostnames, internal model IDs,
