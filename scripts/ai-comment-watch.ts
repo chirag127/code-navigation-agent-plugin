@@ -47,7 +47,7 @@ export const IGNORED_DIRS: ReadonlySet<string> = new Set([
   '.vscode',
 ]);
 
-const IGNORED_FILE = /\.(?:lock|map|min\.js|min\.css|log)$|^package-lock\.json$/i;
+const IGNORED_FILE = /\.(?:lock|map|min\.js|min\.css|log)$|^package-lock\.json$|^\.env(?:\.|$)|^\.privacy-patterns$/i;
 
 /** True when `index` falls inside a single-quoted, double-quoted or backtick span earlier on the line. */
 function isInsideQuotes(line: string, index: number): boolean {

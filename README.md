@@ -70,6 +70,11 @@ folders and downloads. The monitor asks Claude to confirm with you before
 acting on markers you did not write. Set `AK_CODE_NAVIGATION_WATCH=0` in
 untrusted repos, or add folders to `AK_CODE_NAVIGATION_WATCH_IGNORE`.
 
+The monitor skips `.env`, `.env.*` and `.privacy-patterns` before reading
+changed files. This is a monitor-only boundary, not a general secret detector.
+Git ignore rules, exports and filesystem cloud backups are separate boundaries;
+configure each independently for any other machine-local settings.
+
 ### Environment variables
 
 All environment variables are optional (see `.env.example`):

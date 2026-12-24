@@ -1,6 +1,7 @@
 // Behavior tests for the AI! / AI? comment monitor.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -98,6 +99,13 @@ test('isTooBroad refuses filesystem roots and the home folder', () => {
   assert.equal(isTooBroad(path.join(home, 'some-project'), home), false);
 });
 
+test('isIgnored excludes local environment and privacy pattern files', () => {
+  for (const file of ['.env', '.env.local', 'config/.env.production', 'config\\.env.test', '.privacy-patterns']) {
+    assert.equal(isIgnored(file), true, `${file} must not enter monitor notifications`);
+  }
+  assert.equal(isIgnored('src/environment.ts'), false);
+});
+
 /** Polls until check() is true or the deadline passes. */
 async function waitFor(check: () => boolean, ms = 8000): Promise<void> {
   const end = performance.now() + ms;
@@ -128,6 +136,42 @@ test('startWatcher emits only new markers and skips ignored folders', async () =
     fs.writeFileSync(path.join(dir, 'c.bin'), Buffer.from([0, 1, 2, 65, 73, 33]));
     await new Promise(r => setTimeout(r, 400));
     assert.equal(lines.length, 2);
+    assert.deepEqual(errors, []);
+  } finally {
+    w.close();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('startWatcher never reads or emits local configuration contents', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ak-ci-private-'));
+  const lines: string[] = [];
+  const errors: Error[] = [];
+  let onChange: fs.WatchListener<string> | undefined;
+  t.mock.method(fs, 'watch', (...args: unknown[]) => {
+    onChange = args.at(-1) as fs.WatchListener<string>;
+    return Object.assign(new EventEmitter(), { close() {} }) as fs.FSWatcher;
+  });
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const readFile = t.mock.method(fs, 'readFileSync');
+  const w = startWatcher({ root: dir, emit: l => lines.push(l), onError: e => errors.push(e), debounceMs: 50 });
+  try {
+    const fixtures = {
+      '.env.local': '# AI! synthetic private configuration\n',
+      '.privacy-patterns': '# AI? synthetic private pattern\n',
+      'visible.ts': '// AI! visible source marker\n',
+    };
+    assert.ok(onChange);
+    for (const [file, text] of Object.entries(fixtures)) {
+      fs.writeFileSync(path.join(dir, file), text);
+      onChange('change', file);
+    }
+    t.mock.timers.tick(50);
+    assert.deepEqual(
+      readFile.mock.calls.map(call => call.arguments[0]),
+      [path.join(dir, 'visible.ts')],
+    );
+    assert.deepEqual(lines, [formatMarker('visible.ts', { line: 1, kind: 'task', text: 'visible source marker' })]);
     assert.deepEqual(errors, []);
   } finally {
     w.close();

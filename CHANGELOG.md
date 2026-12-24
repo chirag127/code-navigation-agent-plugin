@@ -3,6 +3,11 @@
 All notable changes to `code-navigation-agent-plugin` (`ak-code-navigation`)
 are recorded in this file.
 
+## Unreleased
+
+- Keep local `.env`, `.env.*` and `.privacy-patterns` files out of comment
+  monitor reads and notifications.
+
 ## 0.2.1 - 2026-12-09
 
 - Removed `.lsp.json`. The official `typescript-lsp`, `pyright-lsp`,
